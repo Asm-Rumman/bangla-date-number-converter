@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bangla date and number converter</title>
+  <style>
+    body { font-family: "Noto Sans Bengali", system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1.2rem; font-weight: bold; }
+    input { width: 100%; padding: .6rem; font-size: 1.1rem; margin-top: .3rem; box-sizing: border-box; }
+    .out { margin-top: .5rem; padding: .7rem; background: #eef2ff; border-radius: 8px; min-height: 1.5rem; font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Bangla converter</h1>
+
+  <label for="num">Digits: type English or Bangla digits</label>
+  <input id="num" placeholder="e.g. 2026 or ২০২৬">
+  <div class="out" id="numOut"></div>
+
+  <label for="date">Date: pick a Gregorian date</label>
+  <input id="date" type="date">
+  <div class="out" id="dateOut"></div>
+
+  <script src="converter.js"></script>
+  <script>
+    const C = window.BanglaConverter;
+    const num = document.getElementById('num');
+    const date = document.getElementById('date');
+    date.valueAsDate = new Date();
+
+    function showNumber() {
+      const v = num.value;
+      document.getElementById('numOut').textContent = v ? C.toBanglaDigits(C.toEnglishDigits(v)) + '  |  ' + C.toEnglishDigits(v) : '';
+    }
+    function showDate() {
+      if (!date.value) { document.getElementById('dateOut').textContent = ''; return; }
+      const [y, m, d] = date.value.split('-').map(Number);
+      document.getElementById('dateOut').textContent = C.formatBanglaDate(new Date(y, m - 1, d));
+    }
+    num.addEventListener('input', showNumber);
+    date.addEventListener('input', showDate);
+    showDate();
+  </script>
+</body>
+</html>
